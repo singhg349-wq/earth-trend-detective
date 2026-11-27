@@ -1,173 +1,111 @@
-# TrendTrace: Be An Earth System Trend Detective!
+# TrendTrace
 
-[![NASA Space Apps Challenge 2026](https://img.shields.io/badge/NASA%20Space%20Apps-2026-blue.svg)](https://www.spaceappschallenge.org/)
-[![Team One](https://img.shields.io/badge/Team-One-orange.svg)]()
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Cloudflare%20Workers-success.svg)](https://trendtrace.earth-trend-detective-frontend.workers.dev)
-[![Inference Time](https://img.shields.io/badge/Browser%20Inference-~0.3ms-brightgreen.svg)]()
-[![Vitest](https://img.shields.io/badge/Vitest-317%20passed-green.svg)]()
+**An interactive 3D globe that runs rigorous climate trend statistics on 40+ years of NASA and NOAA satellite data directly in the browser, with no backend server required.**
 
-> **Click anywhere on Earth. See what is changing, where, by how much, and whether it is statistically significant.**
+Built for the **NASA Space Apps Challenge 2026** (*Be An Earth System Trend Detective!*).
 
-TrendTrace is an interactive 3D Earth system exploration application built for the **2026 NASA Space Apps Challenge: *Be An Earth System Trend Detective!*** Powered by 40+ years of NASA Earth science satellite observations and reanalysis models, TrendTrace runs complete non-parametric statistical trend analysis directly in the browser with **zero backend server required**.
+- **Live Web App:** https://trendtrace.earth-trend-detective-frontend.workers.dev
+- **Guided Present Mode (7 scenes):** https://trendtrace.earth-trend-detective-frontend.workers.dev/?present=1
+- **Presentation Deck:** [deck/TrendTrace.pdf](deck/TrendTrace.pdf)
 
----
+| Regional Inspector & Diagnostics | Side-by-Side Comparison |
+|---|---|
+| ![TrendTrace inspector view](deck/assets/ui_peru.png) | ![TrendTrace comparison view](deck/assets/ui_compare.png) |
 
-## 🚀 Quick Links
+## Problem
 
-- **🌐 Live Web Application:** [https://trendtrace.earth-trend-detective-frontend.workers.dev](https://trendtrace.earth-trend-detective-frontend.workers.dev)
-- **🎬 Interactive Present Mode (Guided Demo):** [https://trendtrace.earth-trend-detective-frontend.workers.dev/?present=1](https://trendtrace.earth-trend-detective-frontend.workers.dev/?present=1)
-- **📑 7-Slide Presentation Deck (PDF):** [deck/TrendTrace.pdf](file:///C:/Users/Gurshmeer%20Singh/orca/workspaces/earth-trend-detective/integrate/deck/TrendTrace.pdf) *(or view on [GitHub](https://github.com/singhg349-wq/earth-trend-detective/blob/main/deck/TrendTrace.pdf))*
-- **💻 GitHub Repository:** [https://github.com/singhg349-wq/earth-trend-detective](https://github.com/singhg349-wq/earth-trend-detective)
+A short, noisy line on a chart proves nothing on its own. Climate records carry strong serial autocorrelation, multi-year natural variability (such as El Nino), and sensor calibration shifts. Public climate explorers either skip significance testing or depend on slow server-side Python environments.
 
-> [!TIP]
-> **For NASA Judges & Evaluators:** Click the **Present** button in the top navigation bar of the live website (or visit the URL with `?present=1`) to launch a guided, interactive 7-scene presentation. It walks through key climate cases (Alberta warming, Amazon drying, Jakarta haze, Indonesian rainfall teleconnections) with smooth 3D globe camera transitions, data cards, and statistical diagnostics synchronized with our 7-slide pitch deck!
+## What It Does
 
----
+- **Click anywhere on the 3D globe** for rainfall, 2 m air temperature, aerosol (haze), or soil-moisture trends over up to 47 years, with Sen's slope and an autocorrelation-corrected significance test computed locally in ~0.3 ms.
+- **Plain-language "Why" cards** explain each result and state explicitly when serial autocorrelation affects significance.
+- **Anti-p-hacking custom year ranges:** selecting a sub-period shows descriptive slopes and means while intentionally withholding p-values.
+- **El Nino & natural variability explorer:** 921 three-month RONI/ONI seasons (1950–2026), 574 monthly sea-surface-temperature anomaly rasters, a 1991–2020 normal-year climatology, and six linear-detrended composite impact maps framed strictly as *associated with*, not *caused by*.
+- **Guided 7-scene Present mode (`?present=1`):** walks through Alberta warming, Amazon drying, Jakarta haze, and Indonesian rainfall teleconnections with synchronized camera transitions.
 
-## 🌍 The Problem & Our Solution
+## How It Works
 
-A short, noisy line on a chart proves nothing on its own. In Earth system science, climate records suffer from strong serial autocorrelation, multi-year natural variability (like the El Niño–Southern Oscillation), and sensor calibration shifts. Too often, public climate tools either oversimplify trends without statistical significance or require complex, slow Python server environments.
-
-**TrendTrace solves this by combining massive NASA data preprocessing with instant in-browser statistical inference:**
-1. **Precomputed Global Tiles:** We distilled **231.3 GB across 8,970 raw NetCDF files** down to **11,055 compact JSON tiles (250.65 MB)** covering the entire planet at 1° × 1° resolution across 5 seasonal slices (`ANN`, `DJF`, `MAM`, `JJA`, `SON`).
-2. **Instant Browser Inference (~0.3 ms):** When you click anywhere on the globe, the client calculates Sen's slope, Hamed–Rao autocorrelation-corrected Mann–Kendall p-values, and Yue–Wang prewhitening sensitivity checks locally in ~0.3 milliseconds.
-3. **Transparent Scientific Honesty:** If autocorrelation is present, we state it. If a user selects a custom year range, we show descriptive slopes and means while withholding p-values to prevent sub-period p-hacking.
-
----
-
-## 🛰️ NASA Earth Science Datasets Used
-
-TrendTrace integrates four core NASA Earth science products spanning 1980 to 2026, paired with NOAA sea-surface temperatures:
-
-| Metric | Dataset Name & Level | Coverage | Resolution | Role in TrendTrace | DOI / Reference |
-|---|---|---|---|---|---|
-| **Rainfall** | **NASA GPCP v3.3** Monthly Analysis (`sat_gauge_precip`) | 1983–2025 (43 yrs) | 1.0° (native 0.5°) | Global 1° tiles, 10 regional series, 5 seasonal timelapses, DJF/JJA ENSO impact maps | [`10.5067/MEASURES/GPCP/DATA306`](https://doi.org/10.5067/MEASURES/GPCP/DATA306) |
-| **Temperature** | **NASA MERRA-2 `M2TMNXSLV` v5.12.4** (2 m Air Temp, `T2M`) | 1980–2026 (47 yrs) | 1.0° (native 0.5° × 0.625°) | Global 1° temperature tiles, 10 regional series, 5 seasonal timelapses, DJF/JJA ENSO impact maps | [`10.5067/AP1B0BA5PD2K`](https://doi.org/10.5067/AP1B0BA5PD2K) |
-| **Aerosols (Haze)** | **NASA MERRA-2 `M2TMNXAER` v5.12.4** (550 nm AOD, `TOTEXTTAU`) | 1980–2026 (47 yrs) | 1.0° (native 0.5° × 0.625°) | Global 1° aerosol tiles, 10 regional series, 5 seasonal timelapses, SON ENSO impact map | [`10.5067/FH9A0MLJPC7N`](https://doi.org/10.5067/FH9A0MLJPC7N) |
-| **Soil Moisture** | **NASA GLDAS Noah v2.1** Land Surface Model L4 (`SoilMoi0_10cm`) | 2000–2026 (27 yrs) | 1.0° (land only) | 1,335 global land tiles, 10 regional series, 5 timelapses (2001–2020 baseline), DJF ENSO map | [`10.5067/LWTYSMP3VM5Z`](https://doi.org/10.5067/LWTYSMP3VM5Z) |
-| **SST Anomaly & Climatology** | **NOAA ERSST v6** Global Sea Surface Temp | 1979–2026 (574 mo) | 2.0° | 574 monthly transparent SST anomaly frames, 12-month normal year climatology (1991–2020) | [`10.1175/JCLI-D-23-0707.1`](https://doi.org/10.1175/JCLI-D-23-0707.1) |
-| **ENSO Index** | **NOAA CPC Relative Oceanic Niño Index (RONI & ONI)** | 1950–2026 (921 sea) | Regional | 921 3-month running seasons, 44 qualifying warm/cold episodes, detrended composite masks | NOAA Climate Prediction Center |
-
-### 🔬 Scientific Honesty Notes
-- **Aerosol Observational Homogeneity:** MERRA-2 assimilates NASA MODIS aerosol optical depth starting around year 2000. Prior to 2000, land AOD estimates are predominantly model-driven. TrendTrace clearly notes this observational boundary in aerosol inspector panels.
-- **GLDAS Soil Moisture Splice Audit:** GLDAS v2.0 (1948–2014) and v2.1 (2000–present) overlap between 2000 and 2014. Our audit revealed a systematic `+0.469 kg/m²` calibration offset and `3.75 kg/m²` spatial RMSE between versions. Rather than artificially splicing the series and introducing a false trend, we intentionally withheld v2.0 and present the homogeneous 2000–2026 v2.1 record.
-
----
-
-## 📊 Statistical Rigor & Methodology
-
-TrendTrace implements a multi-stage statistical pipeline to ensure trends reflect physical change rather than noise or autocorrelation:
-
-1. **Sen's Slope Estimator:** The median slope across all pairwise year combinations ($N(N-1)/2$ pairs), providing robust trend rates insensitive to extreme outliers.
-2. **Mann–Kendall Non-Parametric Trend Test:** Rank-based evaluation of monotonic trends over time.
-3. **Hamed & Rao (1998) Autocorrelation Correction:** Accounts for serial correlation across up to 3 lags ($\rho_1, \rho_2, \rho_3$), computing an effective sample size $n^*$ to prevent false-positive significance in persistent climate series.
-4. **Yue & Wang (2004) Prewhitening Check:** Sensitivity test removing AR(1) autoregressive components before testing to confirm slope robustness.
-5. **Configurable Significance Strictness:** Users can filter global overlays and diagnostics across $p < 0.01$ (high confidence), $p < 0.05$ (standard), or $p < 0.10$ (exploratory).
-6. **False Discovery Rate (FDR):** Global trend overlays use Benjamini–Hochberg FDR control ($q = 0.10$) to hatch cells that remain statistically significant under multiple hypothesis testing.
-7. **Custom Year Range (Option A):** Users can highlight any sub-period (e.g., 2000–2025). The app displays descriptive Sen slopes and means, but intentionally suppresses p-values to prevent sub-period p-hacking.
-8. **Parity Testing & Giovanni Verification:**
-   - **26/26 parity tests:** Comprehensive unit test suite guaranteeing that browser TypeScript calculations match Python Scipy/Statsmodels reference implementations down to $10^{-6}$.
-   - **NASA Giovanni Cross-Check:** GPCP regional rainfall trends were checked against NASA Giovanni reference extractions for Peru and Indonesia to validate our spatial aggregation and temporal weights.
-
----
-
-## 🌊 El Niño & Natural Variability Explorer
-
-Detecting decadal trends requires understanding the dominant modes of interannual climate variability:
-- **921 Three-Month Seasons (1950–2026):** NOAA RONI records showing 44 warm and cold events, highlighting major historical El Niño events (1982–83 at +2.40 °C, 1997–98 at +2.28 °C, and 2015–16 at +2.25 °C).
-- **574 Monthly Global SST Rasters:** High-performance canvas-rendered Sea Surface Temperature anomalies from NOAA ERSST v6 (1979–2026).
-- **1991–2020 Normal-Year Climatology:** A 12-month baseline cycle showing regular seasonal temperature evolution.
-- **Six Detrended Composite Impact Maps:** Linear-detrended El Niño minus La Niña composite differences (`precip_DJF`, `t2m_DJF`, `aod_SON`, `precip_JJA`, `t2m_JJA`, `sm_DJF`) validated with 2,000 Monte Carlo permutations and Benjamini–Hochberg FDR hatching. Always framed as **associated with, not caused by**.
-
----
-
-## 🛠️ Tech Stack & Architecture
-
-```mermaid
-flowchart LR
-    A["Raw NASA / NOAA NetCDF Archive<br/>(231.3 GB, 8,970 files)"] --> B["Python ETL Pipeline<br/>(xarray, netCDF4, numpy, scipy)"]
-    B --> C["11,055 Static JSON Tiles<br/>(250.65 MB, gzip/brotli)"]
-    C --> D["Cloudflare Workers / Pages<br/>Global Edge CDN"]
-    D --> E["Browser Client (React 19 + MapLibre GL)"]
-    E --> F["Client-Side Inference Engine<br/>Sen's Slope + Hamed-Rao MK (~0.3 ms)"]
+```text
+NASA / NOAA NetCDF archive (231.3 GB, 8,970 files)
+   -> Python ETL (xarray, netCDF4, numpy, scipy)
+   -> 11,055 static JSON tiles (250.65 MB) at 1° x 1° across 5 seasons
+   -> Cloudflare Workers / Pages edge CDN
+   -> React 19 + MapLibre GL client: Sen's slope + Hamed-Rao Mann-Kendall (~0.3 ms)
 ```
 
-- **Frontend:** React 19, TypeScript, Vite, MapLibre GL, WebGL canvas overlays.
-- **Deployment:** Cloudflare Workers / Pages edge CDN (`frontend/wrangler.jsonc`).
-- **Data Engineering:** Python 3.12, xarray, netCDF4, SciPy, pandas, Pillow, python-pptx.
-- **Testing:** Vitest (317 tests passing), Pytest (180 tests passing), automated parity verification.
+## Datasets
 
----
+| Metric | Product | Coverage | Resolution | Reference |
+|---|---|---|---|---|
+| Rainfall | NASA GPCP v3.3 (`sat_gauge_precip`) | 1983–2025 (43 yrs) | 1.0° (native 0.5°) | `10.5067/MEASURES/GPCP/DATA306` |
+| Temperature | NASA MERRA-2 `M2TMNXSLV` v5.12.4 (`T2M`) | 1980–2026 (47 yrs) | 1.0° (native 0.5° x 0.625°) | `10.5067/AP1B0BA5PD2K` |
+| Aerosols (Haze) | NASA MERRA-2 `M2TMNXAER` v5.12.4 (`TOTEXTTAU`) | 1980–2026 (47 yrs) | 1.0° (native 0.5° x 0.625°) | `10.5067/FH9A0MLJPC7N` |
+| Soil Moisture | NASA GLDAS Noah v2.1 (`SoilMoi0_10cm`) | 2000–2026 (27 yrs) | 1.0° (land) | `10.5067/LWTYSMP3VM5Z` |
+| SST Anomaly | NOAA ERSST v6 | 1979–2026 (574 mo) | 2.0° | `10.1175/JCLI-D-23-0707.1` |
+| ENSO Index | NOAA CPC RONI / ONI | 1950–2026 (921 seasons) | Regional | NOAA Climate Prediction Center |
 
-## 📁 Repository Layout
+## Statistical Methodology & Verification
 
-```
-earth-trend-detective/
-├── frontend/                     # React 19 + TypeScript web application
-│   ├── src/
-│   │   ├── components/           # GlobeView, Inspector, WhyCard, Timelapse, etc.
-│   │   ├── lib/                  # Statistical tests (Sen slope, Hamed-Rao, Yue-Wang)
-│   │   ├── pages/                # GlobePage, EnsoPage, GlossaryPage
-│   │   ├── present/              # Interactive 7-scene Present mode
-│   │   └── data/                 # Grid decoders, anomaly rasters, diagnostics
-│   ├── public/                   # Static icons, gazetteer, and manifests
-│   └── wrangler.jsonc            # Cloudflare deployment configuration
-├── backend/                      # Optional Python FastAPI reference service
-├── scripts/                      # Data processing, tile generation, and validation
-│   ├── extract_tiles.py          # NetCDF to compact 1° JSON tile generator
-│   ├── verify_parity.py          # Python vs TypeScript statistical parity test
-│   └── build_enso_assets.py      # ERSST SST anomaly & composite map builder
-├── deck/                         # Presentation assets
-│   ├── TrendTrace.pdf            # Official 7-slide NASA Space Apps presentation
-│   ├── TrendTrace.pptx           # Animated presentation with PowerPoint Morph
-│   └── build_decks.py            # Automated OOXML deck generation script
-├── docs/                         # Scientific documentation & submission
-│   ├── submission/               # NASA Space Apps submission texts & forms
-│   │   ├── READY_TO_PASTE_FORM.md# Complete ready-to-paste submission form
-│   │   ├── 01_summary.md         # Official 200-word summary
-│   │   ├── 02_project_description.md # Official 3000-character description
-│   │   └── 03_data_credits_and_ai_disclosure.md # DOIs, credits & AI disclosure
-│   └── SOURCES.md                # Data acquisition guides and checksums
-└── tests/                        # Python statistical test suite
-```
+- **Sen's slope estimator** paired with **Mann-Kendall** rank trend testing.
+- **Hamed & Rao (1998)** variance correction up to 3 lags to prevent false positives under serial correlation.
+- **Yue & Wang (2004)** prewhitening sensitivity check.
+- **Benjamini-Hochberg FDR control** (`q = 0.10`) on global overlays and selectable significance thresholds (`p < 0.01`, `0.05`, `0.10`).
+- **317 Vitest tests** and **180 pytest tests**, including **26/26 parity tests** confirming browser TypeScript math matches Python SciPy/Statsmodels references within `1e-6`.
+- **NASA Giovanni cross-check:** GPCP regional rainfall trends verified against NASA Giovanni extractions for Peru and Indonesia (see [docs/GIOVANNI_CHECK.md](docs/GIOVANNI_CHECK.md)).
 
----
+### Scientific Honesty Notes
 
-## 💻 Local Development Setup
+- **Pre-2000 aerosols:** MERRA-2 assimilates MODIS aerosol optical depth starting around 2000; earlier land AOD estimates are primarily model-driven, and the inspector flags this boundary.
+- **GLDAS splice audit:** GLDAS v2.0 and v2.1 overlap from 2000–2014 with a systematic `+0.469 kg/m²` offset (`3.75 kg/m²` RMSE), so v2.0 was deliberately excluded rather than creating an artificial trend.
 
-To run TrendTrace locally on your machine:
+## Tech Stack
+
+- **Frontend:** React 19, TypeScript, Vite, MapLibre GL, WebGL canvas overlays
+- **Edge Deployment:** Cloudflare Workers / Pages (`frontend/wrangler.jsonc`)
+- **Data Pipeline & Reference Service:** Python 3.12, xarray, netCDF4, SciPy, pandas, FastAPI
+- **Testing:** Vitest, pytest
+
+## How to Run
 
 ### Prerequisites
-- Node.js (v20+ recommended)
-- npm
 
-### 1. Clone & Install
+- Node.js 20+ and npm (for the web app)
+- Python 3.12 (optional, for data ETL scripts and Python test suite)
+
+### Web App
+
 ```bash
 git clone https://github.com/singhg349-wq/earth-trend-detective.git
 cd earth-trend-detective/frontend
 npm install
-```
-
-### 2. Start the Development Server
-```bash
 npm run dev
 ```
-Open your browser at `http://localhost:5173`. Add `?present=1` to immediately jump into Present mode!
 
-### 3. Run Test Suite
+Open `http://localhost:5173` (or `http://localhost:5173/?present=1` for Present mode).
+
+### Tests
+
 ```bash
-npm run test
+# Frontend (317 tests, including TypeScript/Python statistical parity)
+cd frontend && npm run test
+
+# Python reference & validation suite (180 tests)
+pytest
 ```
-Runs 317 unit and parity tests verifying statistical math, grid indexing, and UI logic.
 
----
+## Role & Credits
 
-## 📜 Scientific Disclaimers & Credits
+Built by **Team One** (Gurshmeer Singh) for NASA Space Apps Challenge 2026. [OWNER TO CONFIRM: exact team roster and individual split across ETL, statistics, frontend globe UI, and ENSO explorer.]
 
-- **Data Attribution:** All data products are public Earth science observations and reanalyses provided by NASA Goddard Earth Sciences Data and Information Services Center (GES DISC) and NOAA Climate Prediction Center. Zero official endorsement by NASA, NOAA, or any government agency is implied.
-- **Climate Trend Attribution:** Statistical trend detection identifies significant multi-decadal changes in observational time series; correlation with climatic indices describes statistical association, not deterministic physical causation.
-- **AI Disclosure:** AI coding assistants were utilized for scaffolding frontend components, packaging scripts, and test suites. All data calculations, statistical algorithms, parity verifications, and scientific interpretations were validated locally by team members.
+Data provided by NASA GES DISC and NOAA Climate Prediction Center; no official agency endorsement is implied.
 
----
+## Limitations & Next Steps
 
-**Team One — NASA Space Apps Challenge 2026**
+- Precomputed 1° x 1° tiles trade fine local spatial resolution for instant zero-backend browser performance.
+- Statistical trends and ENSO composites measure observational association, not physical causation.
+- [OWNER TO CONFIRM: planned next steps, such as NAO/PDO/IOD teleconnection panels or higher-resolution regional tiles.]
+
+## License
+
+Licensed under the [MIT License](LICENSE).

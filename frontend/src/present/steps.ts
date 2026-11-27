@@ -1,8 +1,7 @@
 /**
- * The Present-mode sequence: one data file shared by the in-app presenter and
- * the phone remote (frontend/scripts/gen-phone-cards.mjs turns it into cards).
- * Every number here comes from deck/FACTS.md, D:\trend-detective-data\raw,
- * data/artifacts/*.json, or data/artifacts/enso_history/impacts/index.json.
+ * The Present-mode sequence used by the in-app presenter.
+ * Every number here comes from data/artifacts/*.json or
+ * data/artifacts/enso_history/impacts/index.json.
  * Keep this file free of imports so it can be transpiled standalone.
  */
 

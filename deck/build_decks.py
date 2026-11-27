@@ -1069,7 +1069,7 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     tb_foot, tf = add_tb(s7, 260, 818, 920, 40)
     add_run(
         tf.paragraphs[0],
-        "Team One · Gurshmeer Singh · Click Present (?present=1) on the live site for the full guided interactive demo. Built with AI coding assistance.",
+        "Team One · Gurshmeer Singh · Click Present (?present=1) on the live site for the full guided interactive demo.",
         10.4, FONT_SANS, HEX["white"], 74,
     )
 
@@ -1088,7 +1088,7 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     s7.notes_slide.notes_text_frame.text = (
         f"Live site: https://{LIVE_URL} · Click Present (?present=1) for guided walkthrough.\n"
         "Data sources: NASA GES DISC (GPCP v3.3, MERRA-2 T2M & AOD, GLDAS Noah v2.1), NOAA (ERSST v6, CPC RONI), Natural Earth. "
-        "AI coding assistance disclosed. No forecasts or predictions."
+        "No forecasts or predictions."
     )
     if morph:
         set_morph_transition(s7, 720)
