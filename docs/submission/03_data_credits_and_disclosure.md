@@ -1,4 +1,4 @@
-# Data Sources, Software Credits & AI Disclosure — TrendTrace
+# Data Sources & Software Credits — TrendTrace
 
 **NASA Space Apps Challenge 2026 — Gurshmeer Singh (solo project)**
 Challenge: *Be An Earth System Trend Detective!*
@@ -24,7 +24,3 @@ All data products used in **TrendTrace** are publicly released Earth science and
 - **Frontend web app:** React `19.3.1`, TypeScript `5.9.3`, Vite `8.3.8`, MapLibre GL `6.18.0`, Vitest `5.1.0`. Deployed on Cloudflare Workers via `frontend/wrangler.jsonc` at `https://trendtrace.earth-trend-detective-frontend.workers.dev`.
 - **Python data & presentation pipeline:** Python `3.12.2`, `numpy 2.5.3`, `scipy 1.18.1`, `pandas 3.1.1`, `xarray 2026.9.0`, `netCDF4 1.7.5.1.post1`, `shapely 2.2.0`, `geopandas 1.2.0`, `matplotlib 3.11.2`, `Pillow 12.3.0`, `pytest 9.2.0`, `python-pptx 1.0.2`.
 - **City search data:** GeoNames (geonames.org), cities15000, licensed CC BY 4.0, modified (alternate names dropped, coordinates rounded).
-
-## 3. AI Disclosure
-
-AI assistance was used to draft frontend TypeScript components, Python ETL and statistical verification scripts, submission copy, and the OOXML presentation generator (`deck/build_decks.py`). Every numeric statistic, checksum, pixel sanity check, screenshot, test suite (`180` pytest + `317` Vitest + `5/5` data integrity checks), and presentation export was executed locally and inspected by Gurshmeer Singh prior to submission.

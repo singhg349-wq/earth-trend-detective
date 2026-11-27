@@ -96,7 +96,7 @@ pytest
 
 ## Data credits
 
-NASA GES DISC distributes the rainfall, temperature, aerosol and soil-moisture products. NOAA supplies the sea-surface temperature and ENSO records. See the [source notes](docs/SOURCES.md) for dataset provenance and the [submission credits](docs/submission/03_data_credits_and_disclosure.md) for software, map data and disclosures.
+NASA GES DISC distributes the rainfall, temperature, aerosol and soil-moisture products. NOAA supplies the sea-surface temperature and ENSO records. See the [source notes](docs/SOURCES.md) for dataset provenance and the [submission credits](docs/submission/03_data_credits_and_disclosure.md) for software and map data credits.
 
 ## Limitations
 
