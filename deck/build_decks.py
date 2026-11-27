@@ -478,7 +478,7 @@ def add_run(p, text: str, size_pt: float, font: str = FONT_SERIF, color_hex: str
     return r
 
 
-def add_pill(slide, x: float, y: float, text: str, tone: str = "warm", center_x: bool = False, font_size: float = 10.2, char_w: float = 7.6, pad: float = 28.0):
+def add_pill(slide, x: float, y: float, text: str, tone: str = "warm", center_x: bool = False, font_size: float = 10.2, char_w: float = 12.5, pad: float = 28.0):
     upper = text.upper()
     w = max(110.0, len(upper) * char_w + pad)
     h = 32.0
@@ -658,8 +658,8 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     set_shape_fill_rgba(pin_dot, HEX["black"], 100)
     set_no_line(pin_dot)
 
-    pill_chal = add_pill(s1, 80, 62, "2026 NASA Space Apps · Be An Earth System Trend Detective!", "cool", font_size=9.6, char_w=9.2, pad=30.0)
-    pill_team = add_pill(s1, 676, 62, "Team One · Gurshmeer Singh", "warm", font_size=9.6, char_w=9.2, pad=30.0)
+    pill_chal = add_pill(s1, 80, 62, "2026 NASA Space Apps Challenge", "cool", font_size=9.6, char_w=9.2, pad=30.0)
+    pill_team = add_pill(s1, 676, 62, "Solo project · Gurshmeer Singh", "warm", font_size=9.6, char_w=12.0, pad=30.0)
 
     tb_lead, tf = add_tb(s1, 96, 134, 980, 50)
     add_run(tf.paragraphs[0], "Everyone says the climate is changing.", 30.0, FONT_SERIF, HEX["white"], 84, spc_em=-0.01)
@@ -683,7 +683,7 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     add_run(tf.paragraphs[0], "here?", 32.0, FONT_SERIF, HEX["mint"], 100, italic=True)
 
     s1.notes_slide.notes_text_frame.text = (
-        "Project: TrendTrace · Team One (Gurshmeer Singh) · 2026 NASA Space Apps Challenge: Be An Earth System Trend Detective!\n"
+        "Project: TrendTrace · Created independently by Gurshmeer Singh · 2026 NASA Space Apps Challenge: Be An Earth System Trend Detective!\n"
         "Three questions frame this talk: where is climate changing, by how much, and how sure are we? "
         "People hear global averages, yet their real questions are local — a farm, a town, a river basin. "
         "TrendTrace answers all three for any 1° × 1° cell on Earth (64,800 cells) across 4 open NASA metrics."
@@ -749,7 +749,7 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     s3 = prs.slides.add_slide(blank)
     set_bg_picture(s3, bg_earth)
     add_blobs(s3, "reveal")
-    pill = add_pill(s3, 96, 58, "So we built", "warm")
+    pill = add_pill(s3, 96, 58, "The globe", "warm")
 
     tb_hero, tf = add_tb(s3, 96, 96, 570, 68, wrap=False)
     add_run(tf.paragraphs[0], "TRENDTRACE", 62.0, FONT_SERIF, HEX["white"], 100, spc_em=-0.035)
@@ -763,7 +763,7 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
 
     vars_info = [
         ("RAINFALL · GPCP v3.3", "1983–2025 · 43 years · 1° grid · Global", HEX["amber"]),
-        ("TEMPERATURE · MERRA-2", "1980–2026 · 46 years · 2m air temp · Global", HEX["amber"]),
+        ("TEMPERATURE · MERRA-2", "1980–Aug 2026 · 2m air temp · Global", HEX["amber"]),
         ("AEROSOLS (HAZE) · MERRA-2", "1980–2026 · Total AOD · Wildfire & smoke", HEX["mint"]),
         ("SOIL MOISTURE · GLDAS v2.1", "2000–2026 · 0–10 cm · Land only (v2.0 withheld)", HEX["mint"]),
     ]
@@ -818,7 +818,7 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     s4 = prs.slides.add_slide(blank)
     set_bg_picture(s4, bg_plain)
     add_blobs(s4, "built")
-    pill = add_pill(s4, 96, 72, "What we built", "mint")
+    pill = add_pill(s4, 96, 72, "Data pipeline", "mint")
 
     tb_h, tf = add_tb(s4, 96, 126, 1360, 74)
     p = tf.paragraphs[0]
@@ -878,7 +878,7 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     s5 = prs.slides.add_slide(blank)
     set_bg_picture(s5, bg_plain)
     add_blobs(s5, "method")
-    pill = add_pill(s5, 96, 58, "How we decide", "cool")
+    pill = add_pill(s5, 96, 58, "Testing a trend", "cool")
 
     tb_h, tf = add_tb(s5, 96, 92, 560, 50, wrap=False)
     p = tf.paragraphs[0]
@@ -886,13 +886,13 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     add_run(p, "real?", 46.0, FONT_SERIF, HEX["mint"], 100, italic=True, spc_em=-0.024)
 
     tb_sub5, tfsub = add_tb(s5, 96, 168, 550, 36)
-    add_run(tfsub.paragraphs[0], "Four mathematical safeguards guard every conclusion against false alarms.", 12.2, FONT_SANS, HEX["white"], 78)
+    add_run(tfsub.paragraphs[0], "Estimate the rate of change, then test how consistently the series rises or falls.", 12.2, FONT_SANS, HEX["white"], 78)
 
     checks = [
-        ("1", "Mann–Kendall test (Hamed–Rao & Yue–Wang)", "Serial auto-correlation corrected. Strictness toggle: p < 0.01 / 0.05 / 0.10 filters noise."),
-        ("2", "Sen’s slope + 95% confidence interval", "Median of all pairwise slopes, robust to odd years. Custom Year Range (descriptive Sen slope only)."),
-        ("3", "False discovery rate (BH FDR q = 0.10)", "Benjamini–Hochberg FDR controls false positive rates across 64,800 simultaneous cell tests."),
-        ("4", "Ground-truthed & verified against Giovanni", "26/26 Python-vs-browser parity + reproduced NASA Giovanni test benchmarks (Peru & Indonesia)."),
+        ("1", "Mann–Kendall test (Hamed–Rao & Yue–Wang)", "Serial auto-correlation corrected. Choose a significance threshold of 0.01, 0.05 or 0.10."),
+        ("2", "Sen’s slope + 95% confidence interval", "Median of pairwise slopes. The interval assumes independent years."),
+        ("3", "False discovery rate (BH FDR q = 0.10)", "Applied across eligible cells to control the expected share of false discoveries."),
+        ("4", "Regional rainfall cross-check", "Winter rainfall means and slopes matched Giovanni in coastal Peru and Indonesia."),
     ]
     chk_shapes = []
     cy_start = 222.0
@@ -924,15 +924,15 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     add_framed_preview(s5, cx, cy, card_w, card_h, UI_COMPARE_PNG, "Live TrendTrace statistical tests panel showing three test votes, signal vs noise, and plain-language verdict")
 
     chips_right5 = add_chip_row(
-        s5, ["Three Statistical Test Votes", "Hamed-Rao p = 0.289", "Yue-Wang p = 0.333", "Signal vs Noise Bar"],
+        s5, ["Trend diagnostics", "Hamed-Rao p = 0.289", "Yue-Wang p = 0.333", "Signal vs Noise Bar"],
         cx + card_w / 2.0, cy + card_h + 16.0, gap_px=10.0, size_pt=9.8, height_px=34.0, char_w_px=7.6, pad_px=24.0,
     )
 
     tb_cap5, tfc5 = add_tb(s5, cx, cy + card_h + 58.0, card_w, 42, PP_ALIGN.CENTER)
-    add_run(tfc5.paragraphs[0], "Live app screen capture: TrendTrace runs 3 independent statistical tests and plain-language explanation, proving signal is lost in noise to prevent false climate claims.", 11.2, FONT_SANS, HEX["white"], 84)
+    add_run(tfc5.paragraphs[0], "Alberta winter temperatures slope upward, but the adjusted trend test gives p = 0.289. At the 5% level the evidence is inconclusive.", 11.2, FONT_SANS, HEX["white"], 84)
 
     s5.notes_slide.notes_text_frame.text = (
-        "Statistical method: Hamed–Rao & Yue–Wang modified Mann–Kendall tests prevent false positives from temporal auto-correlation; "
+        "Statistical method: Hamed–Rao & Yue–Wang modified Mann–Kendall tests check sensitivity to serial correlation; "
         "strictness toggle supports p < 0.01, 0.05, 0.10. Sen’s slope provides robust median rate of change with 95% CI; "
         "Custom Year Range offers descriptive Sen slope. Benjamini–Hochberg FDR (q = 0.10) controls global map discoveries. "
         "Verified with 26/26 Python-vs-browser parity and NASA Giovanni test benchmarks."
@@ -948,7 +948,7 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     s6 = prs.slides.add_slide(blank)
     set_bg_picture(s6, bg_plain)
     add_blobs(s6, "link", skip=(0,))
-    pill = add_pill(s6, 96, 62, "The why, from our own data", "warm")
+    pill = add_pill(s6, 96, 62, "ENSO comparisons", "warm")
 
     tb_back6, _, tb_front6 = add_giant_weave(
         s6, "EL NIÑO", {1, 4, 5}, y_center=316, size_pt=236.0, spc_em=-0.04,
@@ -983,7 +983,7 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     tb_foot, tf = add_tb(s6, 96, 818, 1410, 36)
     add_run(
         tf.paragraphs[0],
-        "El Niño vs cool-phase Pacific winters, detrended (FDR q = 0.10). Coastal Peru DJF rainfall is not significant (p = 0.52). Associated with, not a proven cause. Future expansion: NAO, PDO, IOD.",
+        "El Niño vs cool-phase Pacific winters, detrended (FDR q = 0.10). Coastal Peru DJF rainfall is not significant (p = 0.52). Associated with, not a proven cause.",
         11.0, FONT_SANS, HEX["white"], 74,
     )
 
@@ -991,7 +991,6 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
         "RONI episodes (1950–2026, 921 seasons, 44 episodes; latest ASO 2026 +1.97 °C). Top RONI peaks: 1982–83 (+2.40 °C), 1997–98 (+2.28 °C), 2015–16 (+2.25 °C). "
         "Significant DJF composites (FDR q = 0.10): Indonesia −1.10 mm/day, Amazon −0.95 mm/day & +0.82 °C, Alberta +1.51 °C; Indonesia SON haze +0.28 AOD. "
         "Coastal Peru DJF rainfall composite (−0.36 mm/day, CI −0.91..+0.30) and trend (p = 0.52) are not significant. Association, not causation. "
-        "Future teleconnection expansion: North Atlantic Oscillation (NAO), Pacific Decadal Oscillation (PDO), Indian Ocean Dipole (IOD)."
     )
     if morph:
         set_morph_transition(s6, 720)
@@ -1021,7 +1020,7 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     add_run(p, "Local planners.", 29.0, FONT_SERIF, HEX["mint"], 100, italic=True, spc_em=-0.02)
 
     # Prominent team badge
-    pill_team7 = add_pill(s7, 96, 404, "Team One · Gurshmeer Singh", "warm", font_size=9.8, char_w=10.5, pad=36.0)
+    pill_team7 = add_pill(s7, 96, 404, "Solo project · Gurshmeer Singh", "warm", font_size=9.8, char_w=10.5, pad=36.0)
 
     # Prominent callout for Present mode interactive demo
     demo_pill = s7.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(96 * PX_IN), Inches(452 * PX_IN), Inches(880 * PX_IN), Inches(40 * PX_IN))
@@ -1057,11 +1056,11 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
 
     tb_nxt, tf = add_tb(s7, 96, 568, 1020, 68)
     p0 = tf.paragraphs[0]
-    add_run(p0, "WHAT’S NEXT   ", 10.0, FONT_SANS, HEX["mint"], 100, bold=True, spc_em=0.14)
-    add_run(p0, "01 Giovanni checks for T2M/AOD/SM  ·  02 Multi-decadal modes (NAO, PDO, IOD)  ·  03 Sub-period p-values", 11.4, FONT_SANS, HEX["white"], 86)
+    add_run(p0, "TRY IT   ", 10.0, FONT_SANS, HEX["mint"], 100, bold=True, spc_em=0.14)
+    add_run(p0, "Compare two regions, switch metrics, and inspect the full-record trend test.", 11.4, FONT_SANS, HEX["white"], 86)
     p1 = tf.add_paragraph()
     p1.space_before = Pt(4)
-    add_run(p1, "Limits: pipeline confirmed on NASA Giovanni & applied to all; 2000–2026 soil moisture (v2.0 withheld +0.47 kg/m²); pre-2000 AOD model-driven.", 10.2, FONT_SANS, HEX["white"], 68)
+    add_run(p1, "Giovanni cross-checks cover two winter rainfall series. Soil moisture starts in 2000. Earlier land aerosol estimates are largely model-driven.", 10.2, FONT_SANS, HEX["white"], 68)
 
     credits = ["NASA GES DISC", "GPCP v3.3", "MERRA-2", "GLDAS v2.1", "NOAA ERSST v6", "NOAA CPC RONI", "Natural Earth"]
     add_chip_row(s7, credits, 660, 714, gap_px=9.0, size_pt=9.6, height_px=34.0, char_w_px=7.8, pad_px=26.0, border_alpha=32)
@@ -1069,7 +1068,7 @@ def build_deck(out_path: Path, morph: bool, blob_cache: dict, bg_plain: Path, bg
     tb_foot, tf = add_tb(s7, 260, 818, 920, 40)
     add_run(
         tf.paragraphs[0],
-        "Team One · Gurshmeer Singh · Click Present (?present=1) on the live site for the full guided interactive demo.",
+        "Solo project · Gurshmeer Singh · Click Present (?present=1) on the live site for the full guided interactive demo.",
         10.4, FONT_SANS, HEX["white"], 74,
     )
 

@@ -103,10 +103,10 @@ export interface PresentStep {
 }
 
 export const STORY = {
-  eyebrow: 'Team One · 2026 NASA Space Apps · Be An Earth System Trend Detective!',
+  eyebrow: 'Gurshmeer Singh · 2026 NASA Space Apps · Be An Earth System Trend Detective!',
   tagline: 'Four NASA variables. Every 1° cell. Five seasons. Statistically tested.',
   question: {
-    pill: 'Team One · 2026 NASA Space Apps',
+    pill: 'Gurshmeer Singh · 2026 NASA Space Apps',
     hero: 'Be An Earth System Trend Detective!',
     lead: 'Earth’s climate system is interconnected — yet local trends often move in opposite directions.',
     lines: ['What is changing?', 'Where & by how much?', 'Is it statistically significant?'],
@@ -124,12 +124,12 @@ export const STORY = {
     ],
     barrierNote: '8,970 raw files · 231.3 GB across NASA GES DISC & NOAA — unreadable without code.',
     limits: [
-      'GLDAS v2.0: 804 files withheld after we caught a +0.47 kg/m² discontinuity at the v2.0/v2.1 join.',
+      'GLDAS v2.0: 804 files withheld after the audit found a +0.47 kg/m² discontinuity at the v2.0/v2.1 join.',
       'MERRA-2 land AOD before 2000 is mostly model-driven: use the “Second half” (2003–2026) period for observed-era trends.',
     ],
   },
   built: {
-    pill: 'What we built · TrendTrace',
+    pill: 'Building the globe · TrendTrace',
     headline: 'One Python pipeline distilled 231.3 GB into 11,055 tiles.',
     peruLink: 'That Peru click read one of these tiles: 43 annual GPCP values for one 1° cell, already regridded and season-weighted.',
     pipeline: [
@@ -158,8 +158,8 @@ export const STORY = {
     chips: ['MERRA-2 2 m temperature', 'Dec–Feb (DJF)', '1980–2026 · 46 winters', 'Area-weighted region'],
   },
   method: {
-    pill: 'Why Alberta isn’t significant · How we checked',
-    headline: 'Why Alberta isn’t significant — and how our tests check every trend.',
+    pill: 'Why Alberta isn’t significant · Testing the trend',
+    headline: 'Why Alberta isn’t significant — and how the tests check every trend.',
     whyTests:
       'Rank-based tests, not OLS: climate series are non-normal, have outliers, and neighbouring years are autocorrelated.',
     albertaVotes: [
@@ -216,7 +216,7 @@ export const STORY = {
   ensoBridge: {
     pill: 'Why are Alberta winters so noisy? · Global climate drivers',
     headline: 'Alberta’s winter swings have a Pacific teleconnection.',
-    lead: 'El Niño is one Pacific phenomenon we’re considering that could explain Alberta’s winter swings — and we will expand TrendTrace to compare with other global drivers too (NAO, PDO, IOD).',
+    lead: 'Compare Alberta’s winter temperature during El Niño and cool-phase winters using detrended seasonal records.',
     regular: {
       title: 'Regular winters',
       points: [
@@ -233,9 +233,9 @@ export const STORY = {
       ],
     },
     future: {
-      title: 'Expand TrendTrace to other global drivers',
-      items: ['NAO · North Atlantic Oscillation', 'PDO · Pacific Decadal Oscillation', 'IOD · Indian Ocean Dipole'],
-      note: 'Same architecture: any global oscillation index → composite on every 1° cell → local trend context.',
+      title: 'Explore the ENSO record',
+      items: ['Seasonal ENSO index', 'Monthly ocean temperatures', 'Regional composites'],
+      note: 'The maps show how seasonal conditions differ between Pacific phases.',
     },
   },
   impact: {
@@ -246,15 +246,15 @@ export const STORY = {
       'Accessible scientific rigor: plain-language takeaways, Hamed–Rao & Sen slope uncertainty bounds, and inline glossary terms for every 1° cell.',
       'Escalate in one flow: Search or click → Compare → Save notes → Export CSV/JSON + DOI.',
     ],
-    nextTitle: 'What’s next',
+    nextTitle: 'Scope of the evidence',
     next: [
-      'Extend Giovanni cross-checks to temperature, aerosols, and soil moisture',
-      'All five seasons for named study regions + sub-period significance testing',
+      'Giovanni cross-checks cover winter rainfall in coastal Peru and Indonesia.',
+      'Custom date ranges report descriptive slopes and means.',
     ],
   },
   close: {
     giant: 'TRENDTRACE',
-    team: 'Team One',
+    team: 'Gurshmeer Singh',
     line: 'Click anywhere on Earth or search 25,000+ cities. 4 NASA variables, global timelapses & BH FDR (q = 0.10) maps.',
     url: 'trendtrace.earth-trend-detective-frontend.workers.dev',
     qrLabel: 'Try it now',
@@ -280,7 +280,7 @@ export const STEPS: PresentStep[] = [
     title: 'Slide 1: Challenge intro — Be An Earth System Trend Detective!',
     headline: STORY.question.hero,
     supportNotes: [
-      'Team One · 2026 NASA Space Apps Challenge: Be An Earth System Trend Detective!',
+      'Gurshmeer Singh · 2026 NASA Space Apps Challenge: Be An Earth System Trend Detective!',
       'Giovanni and Climate Reanalyzer plot the series; they don’t give an autocorrelation-corrected verdict or an FDR map. Let’s show TrendTrace live first.',
     ],
   },
@@ -574,10 +574,10 @@ export const STEPS: PresentStep[] = [
     title: 'El Niño bridge: regular winters vs El Niño winters',
     headline: STORY.ensoBridge.headline,
     supportNotes: [
-      'El Niño is one Pacific phenomenon we’re considering that could explain Alberta’s winter swings — and we will expand TrendTrace to compare with other global drivers too (NAO, PDO, IOD).',
+      'Compare Alberta’s winter temperature during El Niño and cool-phase winters using detrended seasonal records.',
       'Regular winters: steady trade winds keep Pacific warm pools west, balancing Alberta’s seasonal swings around normal.',
       'El Niño winters: warm tropical Pacific water shifts the jet stream north, and Alberta winters run +1.5 °C warmer on average, amplifying seasonal swings.',
-      'Future: the same architecture links NAO, PDO, or IOD across every 1° cell. Next tap shows the El Niño map live.',
+      'Open the temperature composite to inspect the regional contrast.',
     ],
   },
   {
@@ -613,10 +613,10 @@ export const STEPS: PresentStep[] = [
     kind: 'story',
     scene: 'close',
     reveal: 1,
-    title: 'Slide 6: Try TrendTrace now · Team One',
+    title: 'Slide 6: Try TrendTrace now · Gurshmeer Singh',
     headline: 'TRENDTRACE. Click anywhere on Earth.',
     supportNotes: [
-      'Team One · Live site: ' + LIVE_URL,
+      'Gurshmeer Singh · Live site: ' + LIVE_URL,
       'All 4 NASA variables (Rainfall, 2 m Temp, Aerosols, Soil Moisture). 25,000+ cities search, 43-year global map timelapses, and BH FDR (q = 0.10) spatial trend maps. 26/26 browser-vs-Python checks; GPCP rainfall cross-checked against NASA Giovanni.',
     ],
   },

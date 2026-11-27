@@ -1,8 +1,8 @@
 # TrendTrace
 
-**An interactive 3D globe that runs rigorous climate trend statistics on 40+ years of NASA and NOAA satellite data directly in the browser, with no backend server required.**
+Compare two places on a globe and explore how their rainfall, air temperature, aerosol optical depth or topsoil moisture changes over time. For each available full record, TrendTrace estimates the rate of change and tests whether the observed trend is statistically significant.
 
-Built for the **NASA Space Apps Challenge 2026** (*Be An Earth System Trend Detective!*).
+Gurshmeer Singh developed the idea and built TrendTrace independently for the **NASA Space Apps Challenge 2026** (*Be An Earth System Trend Detective!*).
 
 - **Live Web App:** https://trendtrace.earth-trend-detective-frontend.workers.dev
 - **Guided Present Mode (7 scenes):** https://trendtrace.earth-trend-detective-frontend.workers.dev/?present=1
@@ -14,11 +14,11 @@ Built for the **NASA Space Apps Challenge 2026** (*Be An Earth System Trend Dete
 
 ## Problem
 
-A short, noisy line on a chart proves nothing on its own. Climate records carry strong serial autocorrelation, multi-year natural variability (such as El Nino), and sensor calibration shifts. Public climate explorers either skip significance testing or depend on slow server-side Python environments.
+Two regions can have similar warming rates but different year-to-year variability. A slope describes how fast the record changes. A trend test asks whether the sequence shows consistent evidence of an increase or decrease.
 
 ## What It Does
 
-- **Click anywhere on the 3D globe** for rainfall, 2 m air temperature, aerosol (haze), or soil-moisture trends over up to 47 years, with Sen's slope and an autocorrelation-corrected significance test computed locally in ~0.3 ms.
+- **Click anywhere on the 3D globe** for rainfall, 2 m air temperature, aerosol (haze), or soil-moisture trends over up to 47 years, with Sen's slope and a significance test adjusted for correlation between years. The browser reads the inference stored in each tile or computes it from the series when the tile omits it.
 - **Plain-language "Why" cards** explain each result and state explicitly when serial autocorrelation affects significance.
 - **Anti-p-hacking custom year ranges:** selecting a sub-period shows descriptive slopes and means while intentionally withholding p-values.
 - **El Nino & natural variability explorer:** 921 three-month RONI/ONI seasons (1950–2026), 574 monthly sea-surface-temperature anomaly rasters, a 1991–2020 normal-year climatology, and six linear-detrended composite impact maps framed strictly as *associated with*, not *caused by*.
@@ -31,7 +31,7 @@ NASA / NOAA NetCDF archive (231.3 GB, 8,970 files)
    -> Python ETL (xarray, netCDF4, numpy, scipy)
    -> 11,055 static JSON tiles (250.65 MB) at 1° x 1° across 5 seasons
    -> Cloudflare Workers / Pages edge CDN
-   -> React 19 + MapLibre GL client: Sen's slope + Hamed-Rao Mann-Kendall (~0.3 ms)
+   -> React 19 + MapLibre GL client: decadal slopes and full-record trend tests
 ```
 
 ## Datasets
@@ -48,8 +48,8 @@ NASA / NOAA NetCDF archive (231.3 GB, 8,970 files)
 ## Statistical Methodology & Verification
 
 - **Sen's slope estimator** paired with **Mann-Kendall** rank trend testing.
-- **Hamed & Rao (1998)** variance correction up to 3 lags to prevent false positives under serial correlation.
-- **Yue & Wang (2004)** prewhitening sensitivity check.
+- **Hamed & Rao (1998)** variance correction up to 3 lags to account for serial correlation in detrended ranks.
+- A second Mann-Kendall test on a lag-one prewhitened series checks sensitivity to serial dependence. The slope interval assumes independent years and can be too narrow when years are correlated.
 - **Benjamini-Hochberg FDR control** (`q = 0.10`) on global overlays and selectable significance thresholds (`p < 0.01`, `0.05`, `0.10`).
 - **317 Vitest tests** and **180 pytest tests**, including **26/26 parity tests** confirming browser TypeScript math matches Python SciPy/Statsmodels references within `1e-6`.
 - **NASA Giovanni cross-check:** GPCP regional rainfall trends verified against NASA Giovanni extractions for Peru and Indonesia (see [docs/GIOVANNI_CHECK.md](docs/GIOVANNI_CHECK.md)).
@@ -88,23 +88,20 @@ Open `http://localhost:5173` (or `http://localhost:5173/?present=1` for Present 
 
 ```bash
 # Frontend (317 tests, including TypeScript/Python statistical parity)
-cd frontend && npm run test
+(cd frontend && npm run prebuild && npm test)
 
 # Python reference & validation suite (180 tests)
 pytest
 ```
 
-## Role & Credits
+## Data credits
 
-Built by **Team One** (Gurshmeer Singh) for NASA Space Apps Challenge 2026. [OWNER TO CONFIRM: exact team roster and individual split across ETL, statistics, frontend globe UI, and ENSO explorer.]
+NASA GES DISC distributes the rainfall, temperature, aerosol and soil-moisture products. NOAA supplies the sea-surface temperature and ENSO records. See the [source notes](docs/SOURCES.md) for dataset provenance and the [submission credits](docs/submission/03_data_credits_and_disclosure.md) for software, map data and disclosures.
 
-Data provided by NASA GES DISC and NOAA Climate Prediction Center; no official agency endorsement is implied.
-
-## Limitations & Next Steps
+## Limitations
 
 - Precomputed 1° x 1° tiles trade fine local spatial resolution for instant zero-backend browser performance.
 - Statistical trends and ENSO composites measure observational association, not physical causation.
-- [OWNER TO CONFIRM: planned next steps, such as NAO/PDO/IOD teleconnection panels or higher-resolution regional tiles.]
 
 ## License
 
