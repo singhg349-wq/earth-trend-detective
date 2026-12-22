@@ -34,7 +34,7 @@ The global 1-degree grid has `360 x 180 = 64,800` cells. We store 4 variables ac
 - **How it works:** Each `.bin` file stores 100 fixed-length cell records in row-major order (`lat` south-to-north, `lon` west-to-east). Each cell stores `[s, v_0, ..., v_{N-1}, c_0, ..., c_{N-1}]` as little-endian `int16` (`2 * (2N + 1)` bytes per cell). For `N = 47` years, each cell is `190 bytes` and each 100-cell tile is exactly `19,000 bytes` (`18.6 KB`).
 - **Pros:** Smallest uncompressed disk footprint (`93.3 MB` total across all 4 variables and 5 seasons). Zero JSON text overhead.
 - **Cons:** Harder to inspect during debugging. Coastal tiles waste bytes on empty ocean cells. Requires manual byte-offset math in `DataView`.
-- **When to use:** Switch to Alternative 1 only if the lead enforces the `150 MB` cap on the **uncompressed 4-variable sum** on disk rather than per-variable or gzipped size.
+- **When to use:** Switch to Alternative 1 only if the `150 MB` cap is enforced on the **uncompressed 4-variable sum** on disk rather than per-variable or gzipped size.
 
 #### Alternative 2: Unscaled Float JSON or All-Seasons-in-One JSON Tile
 - **How it works:** Stores raw floating-point numbers (`289.431...`) in JSON, or bundles all 5 seasons (`ANN`, `DJF`, `MAM`, `JJA`, `SON`) into one file per `<variable>/<lon>_<lat>.json`.
@@ -266,10 +266,10 @@ Each global layer has `64,800` cells across `648` tiles (`324,000` cell-seasons 
 | `soil` (land) | `15,600` | `26.2` | `166 B` | `10.0 / 32.0 KB` | **`13.0 MB`** | `3.1 MB` | `4.2 MB` |
 | **All 4 variables** | — | — | — | **`< 56 KB` (Limit: `300 KB`)** | **`253.8 MB` (FLAG!)** | **`59.0 MB`** | **`94.0 MB`** |
 
-### 7.3 150 MB Budget Flag for the Lead
+### 7.3 150 MB Budget Flag
 - **Per-variable check:** Every individual variable is between **`13.0 MB` and `83.6 MB`** uncompressed (under `150 MB`).
 - **4-variable sum flag:** In the Main Design (uncompressed Int16 JSON), the sum across all 4 variables is **`253.8 MB`**, which **exceeds `150 MB` by `103.8 MB`** on disk (though its gzipped static-host size is `59.0 MB`).
-- **Action required from Lead:**
+- **Decision required:**
   1. Confirm if `253.8 MB` uncompressed (`59.0 MB` gzipped) is approved, **OR**
   2. Authorize **Alternative 1 (Binary `.bin` tiles)**, which reduces the 4-variable uncompressed total to **`94.0 MB`** (strictly under `150 MB`).
 

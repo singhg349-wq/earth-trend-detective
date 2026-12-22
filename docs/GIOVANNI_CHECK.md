@@ -4,7 +4,7 @@ Pass rule (fixed before comparison): mean bias and MAE each <= 0.5% of Giovanni 
 
 Giovanni product monthly area means are day-weighted at the product stage. The equal-month result is a sensitivity check. Live regional series use build_series and the live native NetCDF inputs.
 
-Lead independently verified the January 1984 regional means against Giovanni to 7 digits: Peru 2.668615 mm/day and Indonesia 10.565206 mm/day.
+January 1984 regional means compared with Giovanni to 7 digits: Peru 2.668615 mm/day and Indonesia 10.565206 mm/day.
 
 | Region | Giovanni monthly means | Method | Mean bias | MAE | Max abs diff | Giovanni slope | Box slope | Slope diff | Result |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|

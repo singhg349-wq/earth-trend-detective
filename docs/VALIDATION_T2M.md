@@ -34,7 +34,7 @@ The equal-month column is a sensitivity check and is not the product series.
 
 ## Proposed pass rule (not applied)
 
-For the lead and science reviewer to confirm before any comparison: mean bias and
+To be confirmed before any comparison: mean bias and
 mean absolute error each at most 0.25 degC, largest single-year difference at most
 0.5 degC, and Sen slopes within 0.05 degC/decade. No region passes until a Giovanni
 CSV is supplied and these checks run.
