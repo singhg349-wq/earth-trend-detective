@@ -129,6 +129,34 @@
   }
 }
 
+/* Phones: the four tabs and the El Niño button need the whole row. The
+   wordmark also appears on the landing card, Present mode is keyboard-driven,
+   and the Explore tab already leads back to the globe. */
+@media (max-width: 480px) {
+  .ed-brand,
+  .ed-topbar .ed-present-btn,
+  .ed-topbar .ed-enso-back {
+    display: none;
+  }
+
+  .ed-nav {
+    margin-left: 0;
+  }
+
+  .ed-nav-item {
+    padding: 6px 7px;
+  }
+
+  .ed-nav-item::after {
+    left: 7px;
+    right: 7px;
+  }
+
+  .ed-topbar .ed-enso-btn {
+    margin-left: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ed-nav-item {
     transition: none;
