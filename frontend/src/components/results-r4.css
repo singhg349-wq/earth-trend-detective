@@ -30,3 +30,4 @@
 .why-bar-label{font-size:9px;fill:currentColor;opacity:.75}
 .why-bar-noise{fill:#8a96a6;opacity:.6}.why-bar-signal{fill:#9ad5e4}.why-bar-zero{stroke:currentColor;opacity:.5}
 .why-steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.add-region-btn~.timelapse-open{bottom:64px!important}
