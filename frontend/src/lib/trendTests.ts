@@ -85,7 +85,7 @@ export function computeInference(years: number[], values: (number | null)[]): Tr
   const clamp = (i: number) => Math.max(0, Math.min(slopes.length - 1, i));
   result.ci = [slopes[clamp(roundEven((slopes.length-c)/2)-1)] * 10, slopes[clamp(roundEven((slopes.length+c)/2))] * 10];
   result.p_value = finite(p); result.strict_check_p = finite(ps);
-  result.strict_check_pass = Number.isFinite(p) && Number.isFinite(ps) ? ps < 0.05 && Math.sign(main.s) === Math.sign(strict.s) : null;
+  result.strict_check_pass = Number.isFinite(p) && Number.isFinite(ps) ? ps < 0.05 && slope !== 0 && Math.sign(main.s) === Math.sign(strict.s) : null;
   result.lag1 = acf(detrended, 1); result.caution = result.lag1 >= 0.3;
   result.status = Number.isFinite(p) ? 'ok' : 'unavailable';
   return result;

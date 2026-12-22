@@ -1,5 +1,5 @@
 import type { SeriesDoc } from '../types';
-import { readInference, type InferenceView, formatPValue, formatInterval, formatNumber, CAUTION_LAG1 } from './inference';
+import { readInference, type InferenceView, formatPValue, formatInterval, formatNumber, CAUTION_LAG1, isSignificant, FLAT_SLOPE_NOTE } from './inference';
 
 /**
  * Build the compact headline status line for the prewhitening sensitivity check verdict.
@@ -36,10 +36,12 @@ export function expandedExplanation(doc: SeriesDoc): string[] {
   if (typeof slope === 'number' && Number.isFinite(slope)) {
     const slopeText = `${slope >= 0 ? '+' : ''}${slope.toFixed(3)} ${slopeUnits(doc)}`;
     if (view.status === 'ok' && view.method && view.pValue !== null) {
-      const significant = view.pValue < 0.05;
+      const significant = isSignificant(view.pValue, slope);
       const pStr = formatPValue(view.pValue);
       const pClause = pStr.startsWith('<') ? `p ${pStr}` : `p = ${pStr}`;
-      if (significant) {
+      if (slope === 0) {
+        sentences.push(`The Sen slope is ${slopeText} (${pClause}). ${FLAT_SLOPE_NOTE}`);
+      } else if (significant) {
         sentences.push(
           `The Sen slope is ${slopeText}; under the ${view.method}, a trend this strong would be uncommon if no trend were present (${pClause}).`
         );
@@ -63,7 +65,7 @@ export function expandedExplanation(doc: SeriesDoc): string[] {
     );
   }
   if (view.strictCheckPass !== null && view.method) {
-    const mainSignificant = view.pValue !== null && view.pValue < 0.05;
+    const mainSignificant = isSignificant(view.pValue, slope);
     if (view.strictCheckPass !== mainSignificant) {
       sentences.push(
         'The prewhitening sensitivity check (Yue-Wang classic prewhitening) does not reach the same result as the main test.'

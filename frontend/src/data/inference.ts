@@ -19,6 +19,21 @@ export const MAIN_TEST_LABEL =
   'Mann–Kendall trend test (Hamed–Rao autocorrelation-corrected)';
 export const STRICT_CHECK_LABEL = 'Prewhitening sensitivity check (Yue–Wang)';
 
+/**
+ * Port of backend/trend/stats.py: is_significant. A zero Sen slope (most pairs
+ * of years equal) is never a significant trend, whatever the p-value says.
+ */
+export function isSignificant(
+  pValue: number | null,
+  slope: number | null | undefined,
+  alpha = 0.05,
+): boolean {
+  return pValue !== null && Number.isFinite(pValue) && pValue < alpha && slope !== 0;
+}
+
+export const FLAT_SLOPE_NOTE =
+  'The Sen slope is exactly zero: the typical difference between two years is nothing, so any p-value reflects only the few years that differ and is not evidence of a trend.';
+
 export type InferenceStatus = 'ok' | 'unavailable';
 
 export interface InferenceView {

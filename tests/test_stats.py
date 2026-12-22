@@ -525,3 +525,41 @@ def test_fdr_bh_rejects_invalid_input():
     with pytest.raises(ValueError):
         stats.fdr_bh([0.01, 1.2])
 
+
+
+# Real 1-degree DJF rainfall cells (mm/day, 1984-2025) where most years hold the
+# same stored value: the Sen slope is exactly zero yet p < 0.05.
+_FLAT_DRY_CELLS = {
+    # cell_17.5_33.5
+    "desert": [1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 5, 3, 1, 1, 1,
+               1, 1, 2, 4, 1, 2, 8, 1, 2, 2, 2, 4, 2, 3, 2, 2, 2, 5, 1, 1, 1],
+    # cell_-86.5_46.5, where the prewhitened check also has p < 0.05
+    "polar": [9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0,
+              1, 3, 1, 2, 0, 2, 2, 1, 0, 3, 1, 0, 1, 5, 0, 0, 4, 1, 2, 1],
+}
+
+
+@pytest.mark.parametrize("name", sorted(_FLAT_DRY_CELLS))
+def test_zero_slope_is_never_reported_as_significant(name):
+    years = list(range(1984, 2026))
+    values = [q / 100 for q in _FLAT_DRY_CELLS[name]]
+    result = stats.inference_block(years, values)
+    assert stats.sen_slope(years, values)[0] == 0.0
+    assert result["p_value"] < 0.05  # the test statistic itself is unchanged
+    assert result["strict_check_pass"] is False
+    assert not stats.is_significant(result["p_value"], 0.0)
+
+
+def test_is_significant_needs_a_small_p_value_and_a_slope():
+    assert stats.is_significant(0.01, 0.2)
+    assert not stats.is_significant(0.2, 0.2)
+    assert not stats.is_significant(0.01, 0.0)
+    assert not stats.is_significant(None, 0.2)
+
+
+@pytest.mark.parametrize("values", [[0.0] * 20, [0.01] * 20])
+def test_constant_series_has_no_inference(values):
+    result = stats.inference_block(range(2000, 2020), values)
+    assert result["status"] == "unavailable"
+    assert result["p_value"] is None
+    assert result["strict_check_pass"] is None

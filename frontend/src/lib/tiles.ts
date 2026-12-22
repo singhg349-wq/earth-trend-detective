@@ -791,7 +791,9 @@ export async function fetchCellSeries(
 
   const inference = cell.inference === undefined ? computeInference(years, values) : parseInference(cell.inference, validValues.length);
   const fdrSignificant =
-    typeof cell.fdr_significant === "boolean" ? cell.fdr_significant : null;
+    typeof cell.fdr_significant === "boolean"
+      ? cell.fdr_significant && slope !== 0
+      : null;
 
   const result: ContractResult = {
     id: `${slug}_${location.cellId}_${request.season}`,

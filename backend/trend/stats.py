@@ -428,6 +428,19 @@ def _detrended_lag1(years, values):
     return float(_acf(detrended, 1)[1])
 
 
+def is_significant(p_value, slope, alpha=0.05):
+    """Whether a result may be reported as a statistically significant trend.
+
+    A small p-value is not enough when the Sen slope is exactly zero. That
+    happens when most pairs of years hold the same value (for example a
+    near-rainless cell stored to 0.01 mm/day): Mann-Kendall can still find an
+    ordering among the few years that differ, but there is no change to report.
+    """
+    if p_value is None or not np.isfinite(p_value):
+        return False
+    return bool(p_value < alpha and slope != 0)
+
+
 def inference_block(years, values, alpha=0.05):
     """The ``trend.inference`` object for one seasonal series.
 
@@ -453,7 +466,8 @@ def inference_block(years, values, alpha=0.05):
         True when the classic prewhitening test also gives ``p < alpha`` with
         the same direction of the Mann-Kendall statistic; False when it does
         not; None when either p-value is undefined (for example a short
-        series).
+        series). Always False rather than True when the Sen slope is exactly
+        zero; see :func:`is_significant`.
     ``strict_check_p``
         Two-sided p-value of the classic prewhitening test, or None.
     ``lag1``
@@ -490,7 +504,8 @@ def inference_block(years, values, alpha=0.05):
 
     if np.isfinite(p_main) and np.isfinite(p_strict):
         same_direction = np.sign(main["s"]) == np.sign(strict["s"])
-        strict_pass = bool(p_strict < alpha and same_direction)
+        slope, _ = sen_slope(y, v)
+        strict_pass = is_significant(p_strict, slope, alpha) and bool(same_direction)
     else:
         strict_pass = None
 

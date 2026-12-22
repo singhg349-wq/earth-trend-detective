@@ -18,6 +18,7 @@ import {
   formatPValue,
   formatInterval,
   formatNumber,
+  isSignificant,
 } from '../../data/inference';
 import {
   formatMean,
@@ -188,13 +189,15 @@ export default function ResultCard(props: ResultCardProps) {
           <p className="ed-eyebrow">{metricById(item.doc.variable)?.label ?? item.doc.variable} · {item.doc.season.code}<InfoTip term="seasons" /> · {row.period.label}</p>
           <p className="r4-trend-number">
             <span data-anchor="slope">{row.slopePerDecade === null ? 'Unavailable' : `${row.slopePerDecade > 0 ? '+' : ''}${row.slopePerDecade.toFixed(metricById(item.doc.variable)?.decimals ?? 3)}`}</span>
-            <span className={`r4-trend-verdict ${isSubPeriod ? 'r4-trend-verdict--subperiod' : view.status === 'ok' && view.pValue !== null && view.pValue < 0.05 ? 'r4-trend-verdict--sig' : 'r4-trend-verdict--neutral'}`}>
+            <span className={`r4-trend-verdict ${isSubPeriod ? 'r4-trend-verdict--subperiod' : view.status === 'ok' && isSignificant(view.pValue, row.slopePerDecade) ? 'r4-trend-verdict--sig' : 'r4-trend-verdict--neutral'}`}>
               {isSubPeriod
                 ? 'Sub-period window'
                 : view.status === 'ok' && view.pValue !== null
-                  ? view.pValue < 0.05
-                    ? 'Statistically significant (p < 0.05)'
-                    : 'No clear trend'
+                  ? row.slopePerDecade === 0
+                    ? 'No measurable trend'
+                    : isSignificant(view.pValue, row.slopePerDecade)
+                      ? 'Statistically significant (p < 0.05)'
+                      : 'No clear trend'
                   : 'Inference unavailable'}
             </span>
             <small>{metricById(item.doc.variable)?.trendUnits ?? slopeUnits(item.doc)}<InfoTip term="senSlope" /></small>

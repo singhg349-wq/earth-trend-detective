@@ -1,5 +1,5 @@
 import type { SeriesDoc } from '../types';
-import { readInference, formatPValue } from './inference';
+import { readInference, formatPValue, isSignificant, FLAT_SLOPE_NOTE } from './inference';
 import { metricById } from '../lib/metrics';
 import { STUDY_REGIONS } from '../lib/gazetteer';
 
@@ -56,10 +56,12 @@ export function diagnoseTrend(doc: SeriesDoc, ensoMapIds: ReadonlySet<string> = 
   const total = slopeNum * decades;
   const snr = sd > 0 ? Math.abs(total) / sd : 0;
   const ciZero = !!v.ci && v.ci[0] <= 0 && v.ci[1] >= 0;
-  const sig = v.pValue !== null && v.pValue < 0.05;
+  const sig = isSignificant(v.pValue, slope);
+  const flat = slope === 0;
 
   const reasons: string[] = [];
-  if (!sig && snr < 0.6) {
+  if (flat) reasons.push(FLAT_SLOPE_NOTE);
+  if (!flat && !sig && snr < 0.6) {
     reasons.push(
       `A typical season differs from the average by about ${sd.toFixed(1)} ${u}, which is larger than the whole ${fmt(total)} ${u} change since ${doc.years[0]}.`,
     );
@@ -108,6 +110,8 @@ export function diagnoseTrend(doc: SeriesDoc, ensoMapIds: ReadonlySet<string> = 
   let takeaway: string;
   if (v.status !== 'ok' || v.pValue === null) {
     takeaway = `The data lean ${dir}, but no significance test was recorded for this series.`;
+  } else if (flat) {
+    takeaway = `${doc.region.label} ${name} shows no measurable change over this record.`;
   } else if (sig && !ciZero) {
     takeaway = `${doc.region.label} ${name} is trending ${dir}, and the change stands out from year-to-year noise.`;
   } else if (sig) {

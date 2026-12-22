@@ -147,6 +147,7 @@ def build():
         vals, coverage = seasonal_values(monthly, season, years)
         pvalues = np.full((180, 360), np.nan, dtype=np.float64)
         strict_flags = np.full((180, 360), None, dtype=object)
+        flat = np.zeros((180, 360), dtype=bool)
         for row in range(180):
             for col in range(360):
                 decoded = np.round(vals[:, row, col] / SCALE) * SCALE
@@ -154,7 +155,10 @@ def build():
                 if inference["p_value"] is not None:
                     pvalues[row, col] = inference["p_value"]
                 strict_flags[row, col] = inference["strict_check_pass"]
-        fdr_flags = fdr_bh(pvalues, q=0.10).reshape(180, 360)
+                flat[row, col] = cell_sen(years, decoded) == 0
+        # A zero Sen slope is never marked as a significant trend. The mask is
+        # applied after the correction so other cells keep the same cutoff.
+        fdr_flags = fdr_bh(pvalues, q=0.10).reshape(180, 360) & ~flat
         meta["seasons"][season] = {"code": season, "year_label": label, "months": months, "aggregation": "day-weighted mean of monthly rates"}
         meta["variables"]["precip"]["years_by_season"][season] = years
         meta["variables"]["precip"]["available_tiles"][season] = write_tiles(

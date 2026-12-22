@@ -10,7 +10,7 @@ import { metricById } from './metrics';
  * Pure functions only, so the ordering and the number formatting can be tested
  * without a browser or a network.
  */
-import { formatPValue } from '../data/inference';
+import { formatPValue, isSignificant } from '../data/inference';
 
 export type RankedSignificance = 'significant' | 'not-significant' | 'unavailable';
 export type SlopeDirection = 'up' | 'down' | 'flat' | 'none';
@@ -51,7 +51,7 @@ export function hasTest(candidate: RankCandidate): boolean {
 
 export function significanceOf(candidate: RankCandidate): RankedSignificance {
   if (!hasTest(candidate)) return 'unavailable';
-  return (candidate.pValue as number) < SIGNIFICANCE_LEVEL
+  return isSignificant(candidate.pValue, candidate.slopePerDecade, SIGNIFICANCE_LEVEL)
     ? 'significant'
     : 'not-significant';
 }
