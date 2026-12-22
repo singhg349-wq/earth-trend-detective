@@ -75,7 +75,13 @@ def test_inference_matches_the_stats_module():
     for region in REGIONS:
         doc = load(region["id"])
         expected = inference_block(doc["years"], doc["values"])
-        assert doc["trend"]["inference"] == expected, region["id"]
+        stored = doc["trend"]["inference"]
+        assert stored.keys() == expected.keys(), region["id"]
+        for key, value in expected.items():
+            # The last bits of a float depend on the CPU's maths library.
+            if isinstance(value, (float, list)):
+                value = pytest.approx(value, rel=1e-12, abs=1e-12)
+            assert stored[key] == value, (region["id"], key)
         expected_slope = sen_slope_per_decade(doc["years"], doc["values"])
         assert doc["trend"]["sen_slope_per_decade"] == pytest.approx(
             expected_slope, abs=1e-12
