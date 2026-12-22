@@ -7,8 +7,9 @@ It is a model/reanalysis field, NOT MODIS satellite AOD.
 from pathlib import Path
 import numpy as np
 import xarray as xr
+from backend.paths import RAW_DIR
 
-DATA_ROOT = Path(r"D:\trend-detective-data\raw\M2TMNXAER_5.12.4")
+DATA_ROOT = RAW_DIR / "M2TMNXAER_5.12.4"
 VARIABLE = "TOTEXTTAU"
 FILL_VALUE = 1e15
 UNITS = "1"  # dimensionless

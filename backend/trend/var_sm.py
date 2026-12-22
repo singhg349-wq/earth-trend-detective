@@ -1,6 +1,6 @@
 """Soil moisture (0-10 cm) variable module for GLDAS Noah L4 monthly 1.0 deg v2.1.
 
-Product: GLDAS_NOAH10_M v2.1 (D:\\trend-detective-data\\raw\\GLDAS_NOAH10_M_2.1)
+Product: GLDAS_NOAH10_M v2.1 ($TRENDTRACE_RAW_DIR/GLDAS_NOAH10_M_2.1)
 Variable: SoilMoi0_10cm_inst (kg/m^2, equivalent to mm water depth in top 10 cm)
 Native grid: 1.0 deg x 1.0 deg, land-only (-59.5 to 89.5 lat, -179.5 to 179.5 lon).
 
@@ -20,8 +20,9 @@ from typing import Dict, List, Tuple
 
 import netCDF4 as nc
 import numpy as np
+from backend.paths import RAW_DIR
 
-DATA_ROOT = Path(r"D:\trend-detective-data\raw\GLDAS_NOAH10_M_2.1")
+DATA_ROOT = RAW_DIR / "GLDAS_NOAH10_M_2.1"
 SOIL_VAR = "SoilMoi0_10cm_inst"
 UNITS_RAW = "kg m-2"
 

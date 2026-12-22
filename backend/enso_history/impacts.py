@@ -20,6 +20,7 @@ from backend.enso_history.history import build_history_payload
 from backend.trend.grid_io import load_seasonal_grid
 from backend.trend.regions import REGIONS
 from backend.trend.stats import fdr_bh
+from backend.paths import RAW_DIR
 
 matplotlib.use("Agg")
 
@@ -27,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 GRID_ROOT = ROOT / "data" / "artifacts" / "grid"
 REGIONS_GEOJSON = ROOT / "data" / "artifacts" / "regions.geojson"
 REF_HISTORY_DIR = ROOT / "data" / "reference" / "enso" / "history"
-NE_LAND_ZIP = Path(r"D:\trend-detective-data\raw\NaturalEarth_5.1.1\ne_10m_land.zip")
+NE_LAND_ZIP = RAW_DIR / "NaturalEarth_5.1.1" / "ne_10m_land.zip"
 
 WIDTH = 1440
 HEIGHT = 720

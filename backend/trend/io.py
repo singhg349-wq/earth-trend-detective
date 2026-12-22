@@ -2,8 +2,9 @@
 from pathlib import Path
 import numpy as np
 import xarray as xr
+from backend.paths import RAW_DIR
 
-DATA_ROOT = Path(r"D:\trend-detective-data\raw\GPCPMON_3.3")
+DATA_ROOT = RAW_DIR / "GPCPMON_3.3"
 VARIABLE = "sat_gauge_precip"
 
 def monthly_path(year, month, root=DATA_ROOT):

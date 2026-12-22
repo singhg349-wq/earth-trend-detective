@@ -19,7 +19,9 @@ from backend.trend.stats import sen_slope
 import backend.trend.series as live_series_module
 live_series_module.read_month = lru_cache(maxsize=None)(live_series_module.read_month)
 
-SOURCE = Path(r"C:\dev\planner\projects\trend-detective\data\raw")
+from backend.paths import RAW_DIR
+
+SOURCE = RAW_DIR
 PREFIX = "g4.areaAvgTimeSeries.GPCPMON_3_3_sat_gauge_precip.19831201-20250228."
 FILES = {"indonesia": PREFIX + "95E_11S_141E_6N.csv",
          "coastal_peru": PREFIX + "82W_10S_76W_3S.csv"}

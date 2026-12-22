@@ -15,7 +15,7 @@ the product inference block.  This module adds only what the MERRA-2
   degree click grid.
 
 Product facts read from the archive on 14 November 2026
-(``D:\\trend-detective-data\\raw\\M2TMNXSLV_5.12.4``):
+(``$TRENDTRACE_RAW_DIR/M2TMNXSLV_5.12.4``):
 
 * ``T2M`` has ``long_name`` ``2-meter_air_temperature`` and ``units`` ``K``.
   It is 2 m air temperature, not ``TS`` (surface skin temperature).
@@ -36,8 +36,9 @@ from pathlib import Path
 
 import numpy as np
 import xarray as xr
+from backend.paths import RAW_DIR
 
-DATA_ROOT = Path(r"D:\trend-detective-data\raw\M2TMNXSLV_5.12.4")
+DATA_ROOT = RAW_DIR / "M2TMNXSLV_5.12.4"
 VARIABLE = "T2M"
 KELVIN_OFFSET = 273.15
 #: Any |value| at or above this is a MERRA-2 fill marker, not a temperature.

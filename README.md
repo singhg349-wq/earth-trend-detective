@@ -105,6 +105,10 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
+### Rebuilding from raw data (optional)
+
+The 231.3 GB source archive is not in the repository. Set `TRENDTRACE_RAW_DIR` to the folder holding the downloaded product folders before running the ETL scripts; if unset, they read `data/raw/`. Folder names are listed in [backend/paths.py](backend/paths.py).
+
 ## Data credits
 
 NASA GES DISC distributes the rainfall, temperature, aerosol and soil-moisture products. NOAA supplies the sea-surface temperature and ENSO records. See the [source notes](docs/SOURCES.md) for dataset provenance and the [submission credits](docs/submission/03_data_credits_and_disclosure.md) for software and map data credits.

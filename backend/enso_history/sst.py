@@ -17,11 +17,12 @@ from PIL import Image, ImageDraw
 
 from backend.enso_history.history import build_history_payload
 from backend.enso_history.parsers import format_ym
+from backend.paths import RAW_DIR
 
 matplotlib.use("Agg")
 
-ERSST_DIR = Path(r"D:\trend-detective-data\raw\ERSST_6")
-NE_LAND_ZIP = Path(r"D:\trend-detective-data\raw\NaturalEarth_5.1.1\ne_10m_land.zip")
+ERSST_DIR = RAW_DIR / "ERSST_6"
+NE_LAND_ZIP = RAW_DIR / "NaturalEarth_5.1.1" / "ne_10m_land.zip"
 REF_HISTORY_DIR = Path(__file__).resolve().parents[2] / "data" / "reference" / "enso" / "history"
 
 WIDTH = 720

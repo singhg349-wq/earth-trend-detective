@@ -5,8 +5,9 @@ from pathlib import Path
 import numpy as np
 import geopandas as gpd
 from shapely.geometry import box, mapping
+from backend.paths import RAW_DIR
 
-COUNTRY_ZIP = Path(r"D:\trend-detective-data\raw\NaturalEarth_5.1.1\ne_10m_admin_0_countries.zip")
+COUNTRY_ZIP = RAW_DIR / "NaturalEarth_5.1.1" / "ne_10m_admin_0_countries.zip"
 
 # Featured-region catalog. The final eight are box presets proposed for later
 # build-out; Indonesia and Peru remain the only Giovanni-check candidates.
