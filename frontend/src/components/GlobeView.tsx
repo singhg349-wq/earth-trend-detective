@@ -3,8 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Map as MapLibreMap, Marker, setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { GeoJSONSource, ImageSource, StyleSpecification } from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
-import './globe/globe.css';
 import type { RegionsGeoJson } from '../types';
 import { COUNTRIES, OCEANS, type NamedPlace } from '../lib/placeData';
 import {

@@ -5,8 +5,11 @@ import PlaybackBar from './components/timelapse/PlaybackBar';
 import { metricById } from './lib/metrics';
 import type { EnsoOverlay } from './pages/EnsoPage';
 import './components/results-r4.css';
-import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import GlobeView, { type FocusTarget } from './components/GlobeView';
+// Map styles stay in the main stylesheet so their cascade order does not change.
+import 'maplibre-gl/dist/maplibre-gl.css';
+import './components/globe/globe.css';
+import { lazy, Suspense, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import type { FocusTarget } from './components/GlobeView';
 import Inspector from './components/Inspector';
 import LibraryOverlay from './components/LibraryOverlay';
 import PinRail from './components/PinRail';
@@ -51,6 +54,9 @@ import {
   type ComparisonEntry,
 } from './state/investigation';
 import type { RegionsGeoJson, SeriesDoc, SeriesSummary } from './types';
+
+// MapLibre is most of the bundle; load it after the interface can paint.
+const GlobeView = lazy(() => import('./components/GlobeView'));
 
 type Bbox = [number, number, number, number];
 
@@ -868,20 +874,22 @@ export default function App() {
       />
 
       <div className="stage">
-        <GlobeView
-          regions={regions}
-          labels={labels}
-          selectedRegionIds={selectedIds}
-          focus={view === 'enso' ? (window.location.hash.includes('region=') ? {kind:'center',key:window.location.hash,center:[STUDY_REGIONS.find(r=>r.id===new URLSearchParams(window.location.hash.split('?')[1]).get('region'))?.lon ?? -160,STUDY_REGIONS.find(r=>r.id===new URLSearchParams(window.location.hash.split('?')[1]).get('region'))?.lat ?? 0],zoom:2} : {kind:'center', key:'enso-pacific', center:[-160,0], zoom:1.65}) : timelapse ? {kind:'center',key:'timelapse-'+timelapse.variable+'-'+timelapse.season,center:[pickedPoint?.lon ?? 30,pickedPoint?.lat ?? 0],zoom:1.9} : focus}
-          autoRotate={view !== 'enso' && autoRotate && mode !== 'library' && (!presenting || presentStep?.demo?.type === 'landing')}
-          onSelectRegion={(id) => handleRegionSelect(id)}
-          onUserInteract={() => setAutoRotate(false)}
-          onPickLocation={(lon, lat, hitRegionId) => handleGlobePick(lon, lat, hitRegionId)}
-          pickedPoint={pickedPoint}
-          pin={presentPin}
-          drawerWidth={view === 'enso' ? 420 : timelapse ? 0 : drawerWidth(state, viewportWidth)}
-          timelapseFrame={view === 'enso' ? ensoOverlay : timelapseFrame}
-        />
+        <Suspense fallback={null}>
+          <GlobeView
+            regions={regions}
+            labels={labels}
+            selectedRegionIds={selectedIds}
+            focus={view === 'enso' ? (window.location.hash.includes('region=') ? {kind:'center',key:window.location.hash,center:[STUDY_REGIONS.find(r=>r.id===new URLSearchParams(window.location.hash.split('?')[1]).get('region'))?.lon ?? -160,STUDY_REGIONS.find(r=>r.id===new URLSearchParams(window.location.hash.split('?')[1]).get('region'))?.lat ?? 0],zoom:2} : {kind:'center', key:'enso-pacific', center:[-160,0], zoom:1.65}) : timelapse ? {kind:'center',key:'timelapse-'+timelapse.variable+'-'+timelapse.season,center:[pickedPoint?.lon ?? 30,pickedPoint?.lat ?? 0],zoom:1.9} : focus}
+            autoRotate={view !== 'enso' && autoRotate && mode !== 'library' && (!presenting || presentStep?.demo?.type === 'landing')}
+            onSelectRegion={(id) => handleRegionSelect(id)}
+            onUserInteract={() => setAutoRotate(false)}
+            onPickLocation={(lon, lat, hitRegionId) => handleGlobePick(lon, lat, hitRegionId)}
+            pickedPoint={pickedPoint}
+            pin={presentPin}
+            drawerWidth={view === 'enso' ? 420 : timelapse ? 0 : drawerWidth(state, viewportWidth)}
+            timelapseFrame={view === 'enso' ? ensoOverlay : timelapseFrame}
+          />
+        </Suspense>
 
         {view === 'glossary' ? <GlossaryPage /> : view === 'enso' ? <EnsoPage key={ensoKey} onOverlay={setEnsoOverlay} /> : <>
         {landing && !workflowOpen && !timelapse && !(presenting && presentStep?.kind === 'story') && presentDemo?.type !== 'fly' && <LandingHero onStart={() => setWorkflowOpen(true)} />}
