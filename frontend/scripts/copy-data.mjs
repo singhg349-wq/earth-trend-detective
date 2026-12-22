@@ -209,7 +209,7 @@ async function buildFdrGeoJson(gridRoot, variable, season, destination) {
 }
 
 async function importGridTrendMaps(destination, realFiles) {
-  // The data worker writes full-period trend maps as
+  // The grid builder writes full-period trend maps as
   // grid/<variable>/trend_<SEASON>.png. Copy them into the trend-map folder so
   // the app can show them, and pair an optional significance hatch mask named
   // trend_<SEASON>_fdr.png, trend_<SEASON>_hatch.png or fdr_<SEASON>.png next

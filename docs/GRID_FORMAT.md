@@ -1,7 +1,6 @@
 # Global 1-Degree Grid Format Specification (`docs/GRID_FORMAT.md`)
 
 Status: authoritative format specification for the precomputed global 1-degree seasonal grid.
-Owner: Worker W1 (data pipeline) and frontend integrator.
 
 This document specifies how the build pipeline writes global 1-degree seasonal time series and trends, and how the static web app reads them without a backend server. Follow every rule exactly so independent implementations produce byte-identical files.
 

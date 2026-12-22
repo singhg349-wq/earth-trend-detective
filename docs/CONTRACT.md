@@ -1,7 +1,7 @@
 # Regional series contract
 
 Each result is one JSON file: `data/artifacts/<variable>_<region>_<season>.json`.
-Examples with fake values: `data/fixtures/`. Only the lead changes this contract.
+Examples with fake values: `data/fixtures/`.
 
 - `values[i]` is the seasonal value for `years[i]`. `coverage[i]` is the valid-area fraction (0–1).
 - `trend.inference` follows the inference decision of 14 November 2026: main test Mann-Kendall with the Hamed-Rao variance correction at 3 lags, strict secondary check Yue-Wang classic prewhitening, and the Sen slope interval always reported. See `docs/CONTRACT_INFERENCE_PROPOSAL.md` for the field table and a filled example.
