@@ -33,3 +33,5 @@
 .add-region-btn~.timelapse-open{left:160px!important}
 /* Keep a free strip under the drawer for the floating buttons. */
 .app:has(.add-region-btn,.timelapse-open) .inspector{padding-bottom:64px}
+/* .banner pins the top edge; without this the add-region banner stretches over the globe. */
+.banner.banner-add{top:auto;right:auto;transform:none;left:18px;max-width:min(400px,calc(100% - 36px));z-index:31}
