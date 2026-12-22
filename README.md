@@ -14,7 +14,7 @@ Gurshmeer Singh developed the idea and built TrendTrace independently for the **
 
 - **No backend required:** a Python ETL precomputes 11,055 JSON tiles (250.65 MB) on a 1° grid, which the browser fetches as static files.
 - **Statistics ported to the browser:** the TypeScript trend tests are checked against the Python implementation on 26 parity cases (p-values within a relative `1e-6`).
-- **Autocorrelation-aware inference:** Sen's slope, Mann-Kendall with the Hamed-Rao correction, a prewhitening sensitivity check, and Benjamini-Hochberg FDR control on map overlays.
+- **Autocorrelation-aware inference:** Sen's slope, Mann-Kendall with the Hamed-Rao correction, a prewhitening sensitivity check, and Benjamini-Hochberg FDR control on the rainfall and El Niño maps.
 - **Tested in CI:** 322 Vitest tests and 185 pytest tests (in a clean clone, 177 run and 8 skip because they need the raw NASA archive).
 
 | Regional inspector | Side-by-side comparison |
@@ -60,7 +60,7 @@ NASA / NOAA NetCDF archive (231.3 GB, 8,970 files)
 - **Hamed & Rao (1998)** variance correction up to 3 lags to account for serial correlation in detrended ranks.
 - A second Mann-Kendall test on a lag-one prewhitened series checks sensitivity to serial dependence. The slope interval assumes independent years and can be too narrow when years are correlated.
 - A result with a Sen slope of exactly zero (mostly tied values, such as a near-rainless cell) is never labelled significant, even if the rank test returns a small p-value.
-- **Benjamini-Hochberg FDR control** (`q = 0.10`) on global overlays and selectable significance thresholds (`p < 0.01`, `0.05`, `0.10`).
+- **Benjamini-Hochberg FDR control** (`q = 0.10`) on the global rainfall and El Niño maps, and selectable significance thresholds (`p < 0.01`, `0.05`, `0.10`).
 - **Reference checks:** the Python statistics are tested against `pymannkendall` and `scipy.stats.theilslopes`, and **26/26 parity cases** confirm the browser TypeScript matches the Python reference.
 - **NASA Giovanni cross-check:** GPCP regional rainfall trends verified against NASA Giovanni extractions for Peru and Indonesia (see [docs/GIOVANNI_CHECK.md](docs/GIOVANNI_CHECK.md)).
 
