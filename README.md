@@ -1,16 +1,25 @@
 # TrendTrace
 
-Compare two places on a globe and explore how their rainfall, air temperature, aerosol optical depth or topsoil moisture changes over time. For each available full record, TrendTrace estimates the rate of change and tests whether the observed trend is statistically significant.
+[![tests](https://github.com/singhg349-wq/earth-trend-detective/actions/workflows/tests.yml/badge.svg)](https://github.com/singhg349-wq/earth-trend-detective/actions/workflows/tests.yml)
+
+**Click anywhere on a 3D globe to see how rainfall, temperature, haze or soil moisture has changed there, and whether the trend is statistically significant.** React, TypeScript and MapLibre over a Python pipeline for NASA climate data.
+
+**[Live app](https://trendtrace.earth-trend-detective-frontend.workers.dev)** · [Guided Present mode](https://trendtrace.earth-trend-detective-frontend.workers.dev/?present=1) · [Presentation deck (PDF)](deck/TrendTrace.pdf)
+
+![TrendTrace globe with ten regions ranked by trend significance](docs/images/globe.jpg)
 
 Gurshmeer Singh developed the idea and built TrendTrace independently for the **NASA Space Apps Challenge 2026** (*Be An Earth System Trend Detective!*).
 
-- **Live Web App:** https://trendtrace.earth-trend-detective-frontend.workers.dev
-- **Guided Present Mode (7 scenes):** https://trendtrace.earth-trend-detective-frontend.workers.dev/?present=1
-- **Presentation Deck:** [deck/TrendTrace.pdf](deck/TrendTrace.pdf)
+## Engineering highlights
 
-| Regional Inspector & Diagnostics | Side-by-Side Comparison |
+- **No backend required:** a Python ETL precomputes 11,055 JSON tiles (250.65 MB) on a 1° grid, which the browser fetches as static files.
+- **Statistics ported to the browser:** the TypeScript trend tests are checked against the Python implementation on 26 parity cases (p-values within a relative `1e-6`).
+- **Autocorrelation-aware inference:** Sen's slope, Mann-Kendall with the Hamed-Rao correction, a prewhitening sensitivity check, and Benjamini-Hochberg FDR control on map overlays.
+- **Tested in CI:** 317 Vitest tests and 180 pytest tests (in a clean clone, 172 run and 8 skip because they need the raw NASA archive).
+
+| Regional inspector | Side-by-side comparison |
 |---|---|
-| ![TrendTrace inspector view](deck/assets/ui_peru.png) | ![TrendTrace comparison view](deck/assets/ui_compare.png) |
+| ![TrendTrace inspector view](docs/images/inspector.jpg) | ![TrendTrace comparison view](docs/images/compare.jpg) |
 
 ## Problem
 
@@ -22,7 +31,7 @@ Two regions can have similar warming rates but different year-to-year variabilit
 - **Plain-language "Why" cards** explain each result and state explicitly when serial autocorrelation affects significance.
 - **Anti-p-hacking custom year ranges:** selecting a sub-period shows descriptive slopes and means while intentionally withholding p-values.
 - **El Nino & natural variability explorer:** 921 three-month RONI/ONI seasons (1950–2026), 574 monthly sea-surface-temperature anomaly rasters, a 1991–2020 normal-year climatology, and six linear-detrended composite impact maps framed strictly as *associated with*, not *caused by*.
-- **Guided 7-scene Present mode (`?present=1`):** walks through Alberta warming, Amazon drying, Jakarta haze, and Indonesian rainfall teleconnections with synchronized camera transitions.
+- **Guided Present mode (`?present=1`):** a 24-step, keyboard-driven talk through Alberta warming, Amazon drying, Jakarta haze, and Indonesian rainfall teleconnections with synchronized camera transitions.
 
 ## How It Works
 
@@ -51,7 +60,7 @@ NASA / NOAA NetCDF archive (231.3 GB, 8,970 files)
 - **Hamed & Rao (1998)** variance correction up to 3 lags to account for serial correlation in detrended ranks.
 - A second Mann-Kendall test on a lag-one prewhitened series checks sensitivity to serial dependence. The slope interval assumes independent years and can be too narrow when years are correlated.
 - **Benjamini-Hochberg FDR control** (`q = 0.10`) on global overlays and selectable significance thresholds (`p < 0.01`, `0.05`, `0.10`).
-- **317 Vitest tests** and **180 pytest tests**, including **26/26 parity tests** confirming browser TypeScript math matches Python SciPy/Statsmodels references within `1e-6`.
+- **Reference checks:** the Python statistics are tested against `pymannkendall` and `scipy.stats.theilslopes`, and **26/26 parity cases** confirm the browser TypeScript matches the Python reference.
 - **NASA Giovanni cross-check:** GPCP regional rainfall trends verified against NASA Giovanni extractions for Peru and Indonesia (see [docs/GIOVANNI_CHECK.md](docs/GIOVANNI_CHECK.md)).
 
 ### Scientific Honesty Notes
@@ -70,7 +79,7 @@ NASA / NOAA NetCDF archive (231.3 GB, 8,970 files)
 
 ### Prerequisites
 
-- Node.js 20+ and npm (for the web app)
+- Node.js 22.12+ and npm (for the web app)
 - Python 3.12 (optional, for data ETL scripts and Python test suite)
 
 ### Web App
@@ -91,6 +100,7 @@ Open `http://localhost:5173` (or `http://localhost:5173/?present=1` for Present 
 (cd frontend && npm run prebuild && npm test)
 
 # Python reference & validation suite (180 tests)
+pip install -r requirements-dev.txt
 pytest
 ```
 
